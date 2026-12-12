@@ -8,7 +8,7 @@ Shutterlink is an Android app (Kotlin + Jetpack Compose) that talks to Panasonic
 
 ## Build & test
 
-The Gradle wrapper (Gradle 8.10.2, the minimum for AGP 8.8.0) is committed, so `./gradlew` works; JDK 17 is required. A system `gradle` works too, and the commands below can use either. An Android SDK (`ANDROID_HOME` or `local.properties` with `sdk.dir`) is required.
+The Gradle wrapper (Gradle 9.9.4 with AGP 9.5.3) is committed, so `./gradlew` works; JDK 17 or newer is required (verified on JDK 25). A system `gradle` works too, and the commands below can use either. An Android SDK (`ANDROID_HOME` or `local.properties` with `sdk.dir`) is required.
 
 ```bash
 gradle :app:assembleDebug                 # build debug APK
@@ -21,7 +21,7 @@ gradle :app:lint                          # Android lint
 
 The only tests are the template `ExampleUnitTest` / `ExampleInstrumentedTest`. Real behaviour can only be verified against a physical camera; the app logs heavily via `println`, so use logcat for debugging.
 
-Version coupling: Kotlin plugin 1.9.0 is pinned to Compose compiler extension 1.5.1 (`composeOptions` in `app/build.gradle.kts`). Bumping one requires bumping the other per the Compose–Kotlin compatibility map.
+Version coupling: AGP 9 provides built-in Kotlin, so there is no `kotlin-android` plugin. The Compose compiler is the `org.jetbrains.kotlin.plugin.compose` plugin, whose version is declared in the root `build.gradle.kts` and should match the Kotlin version AGP uses. AGP 8.x does not work with Gradle 9.6+, so bump Gradle and AGP together.
 
 ## Architecture
 
